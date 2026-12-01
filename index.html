@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jaeson Suk Ahn — Motion Designer & Creative Technologist</title>
+<meta name="description" content="Dancer-turned-media artist. Motion design, Unreal Engine character rigging, interactive installations and automation. Based in Suwanee, Georgia." />
+<meta property="og:title" content="Jaeson Suk Ahn — Motion Designer & Creative Technologist" />
+<meta property="og:description" content="Motion, Unreal Engine, interactive media and automation. Selected work and experience." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0b0b0d" />
+<style>
+:root{--bg:#0b0b0d;--card:#141418;--ink:#f5f5f7;--muted:#9a9aa3;--line:#26262c;--accent:#7dd3fc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:28px;max-width:640px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:rgba(11,11,13,.8);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font-weight:600;text-decoration:none;letter-spacing:-.01em}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:99px}
+nav a:hover{color:var(--ink)}
+.pdf{margin-left:6px;background:var(--ink);color:#000;border:0;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600}
+
+/* hero */
+.hero{padding:72px 0 56px}
+.eyebrow{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12px;color:var(--muted);margin-bottom:20px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.03em;font-weight:650;margin-bottom:6px}
+h1 small{font-size:.5em;color:var(--muted);font-weight:400}
+.lead{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:720px;margin:16px 0 24px}
+.lead b{color:var(--ink);font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.pills span{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px;font-size:13px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 18px;font-size:14px;font-weight:500;transition:border-color .2s,background .2s}
+.btn:hover{border-color:#55555e}
+.btn.primary{background:var(--ink);color:#000;border-color:var(--ink)}
+.btn.primary:hover{background:#fff}
+
+/* works */
+.bar{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.tabs{display:inline-flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs button{background:none;border:0;border-radius:10px;padding:7px 14px;font-size:13px;color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#000;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:#55555e;outline:none}
+.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,hsl(var(--h) 38% 18%),hsl(var(--h) 45% 7%));overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65),transparent 55%)}
+.thumb .cat{position:absolute;z-index:1;top:12px;left:12px;font:11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:3px 10px}
+.thumb .play{position:absolute;z-index:1;bottom:12px;left:12px;background:rgba(255,255,255,.95);color:#000;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:600}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:16px;line-height:1.3;letter-spacing:-.01em}
+.card p{font-size:13.5px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font:11px ui-monospace,Menlo,monospace;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.note{margin-top:20px;font-size:12.5px;color:var(--muted)}
+
+/* career */
+.cols{display:grid;grid-template-columns:1fr;gap:32px}
+@media(min-width:900px){.cols{grid-template-columns:2fr 1fr}}
+.role{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px;break-inside:avoid}
+.role .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.role h3{font-size:16px}
+.role .when{font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
+.role .org{font-size:13px;color:var(--accent);margin:2px 0 10px}
+.role ul{padding-left:18px;font-size:14px;color:var(--muted)}
+.role li{margin:3px 0}
+.side .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px;break-inside:avoid}
+.side h4{font:12px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:500}
+.side p,.side li{font-size:13.5px;color:var(--muted)}
+.side li{list-style:none;margin:6px 0}
+.side b{color:var(--ink);font-weight:600;display:block;font-size:14px}
+
+/* contact */
+footer{padding:56px 0 40px}
+.contact{background:var(--ink);color:#000;border-radius:24px;padding:32px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.contact h2{margin:0 0 4px}
+.contact p{font-size:14px;color:#444}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links .btn{background:#e8e8ed;color:#000;border-color:#e8e8ed}
+.links .btn:hover{background:#d8d8de}
+.fine{margin-top:24px;font-size:12px;color:var(--muted)}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:#000;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.toast.on{opacity:1}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-width:860px;max-height:92vh;overflow-y:auto;background:#101014;border:1px solid var(--line);border-radius:22px}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.badge{display:inline-block;font:11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.sheet-head h3{font-size:18px;line-height:1.3}
+#m-close{flex:none;width:34px;height:34px;border-radius:50%;background:#26262c;border:0;font-size:20px;line-height:1}
+#m-close:hover{background:#3a3a42}
+.stage{background:#000}
+.stage[hidden]{display:none}
+.ratio{position:relative;aspect-ratio:16/9}
+.ratio iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ig{display:block;margin:0 auto;width:100%;max-width:420px;height:min(640px,70vh);border:0;background:#fff}
+.sheet-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:16px}
+.sheet-body p{color:#c9c9d0;font-size:15px}
+.sheet-body .btn{align-self:flex-start}
+
+@media(max-width:600px){nav a:not(.keep){display:none}.hero{padding:48px 0 40px}section{padding:44px 0}}
+
+@media print{
+  :root{--bg:#fff;--card:#fff;--ink:#111;--muted:#555;--line:#ddd;--accent:#0a5fa8}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header.top,.tabs,.cta,.modal,.toast,.note,#works,.pdf{display:none!important}
+  body{background:#fff}
+  section{padding:20px 0}
+  .contact{background:#fff;color:#000;border:1px solid #ccc}
+  .contact p{color:#444}.links .btn{background:#fff;border:1px solid #ccc}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" class="brand">Jaeson Suk Ahn</a>
+    <nav>
+      <a href="#works" class="keep">Work</a>
+      <a href="#career">Experience</a>
+      <a href="#contact" class="keep">Contact</a>
+      <button class="pdf" onclick="window.print()">Save PDF</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="eyebrow">Suwanee, Georgia &middot; Open to freelance projects</span>
+      <h1>Jaeson Suk Ahn <small>(안지석)</small></h1>
+      <p class="lead">Motion designer &amp; creative technologist. A dancer who moved into <b>interactive media art in 2010</b> — now building motion and real-time work in <b>Unreal Engine</b>, from character rigging and motion-capture cleanup to sensor-driven installations, and automating the repetitive parts with code.</p>
+      <div class="pills">
+        <span>Unreal Engine 5</span>
+        <span>Character rigging &amp; retargeting</span>
+        <span>Motion capture cleanup</span>
+        <span>Twinmotion</span>
+        <span>Interactive &amp; sensor-driven art</span>
+        <span>Python / JavaScript automation</span>
+      </div>
+      <div class="cta">
+        <button class="btn primary" onclick="jump('motion')">See motion work</button>
+        <button class="btn" onclick="jump('interactive')">See interactive &amp; tech work</button>
+      </div>
+    </section>
+
+    <!-- WORKS -->
+    <section id="works">
+      <div class="bar">
+        <div>
+          <h2>Selected work</h2>
+          <p class="sub" style="margin:0">Click a card to watch it here, or to open the original.</p>
+        </div>
+        <div class="tabs" role="group" aria-label="Filter work">
+          <button data-filter="all" aria-pressed="true"></button>
+          <button data-filter="motion" aria-pressed="false"></button>
+          <button data-filter="interactive" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div id="grid" class="grid"></div>
+      <p class="note">Clips are hosted on Instagram and YouTube. If an embed doesn't load, use the “Open original” button inside the card.</p>
+    </section>
+
+    <!-- CAREER -->
+    <section id="career">
+      <h2>Experience</h2>
+      <p class="sub">Motion, real-time 3D and interactive media at the core; hands-on engineering and fieldwork around it.</p>
+      <div class="cols">
+        <div>
+          <article class="role">
+            <div class="row"><h3>Field Service Technician II</h3><span class="when">Oct 2026 – Present</span></div>
+            <div class="org">S.E.A. America, Inc. &middot; Georgia</div>
+            <ul>
+              <li>On-site technical support and equipment installation and maintenance for manufacturing customers.</li>
+              <li>Bridge between Korean and American teams — bilingual Korean/English communication.</li>
+            </ul>
+          </article>
+
+          <article class="role">
+            <div class="row"><h3>Manager &amp; Creative Director</h3><span class="when">2026</span></div>
+            <div class="org">KANGS GROUP &middot; Metro Atlanta, GA</div>
+            <ul>
+              <li>Brand, web and video across the group's divisions; designed and built the company websites and produced promotional video for the Kang's Tree YouTube channel.</li>
+              <li>Created an animated title sequence for equipment-check videos with Remotion.</li>
+            </ul>
+          </article>
+
+          <article class="role">
+            <div class="row"><h3>3D Visualization Technician &amp; Creative Director</h3><span class="when">First half of 2026</span></div>
+            <div class="org">KAY Design Studio &middot; Georgia</div>
+            <ul>
+              <li>Built a Python nesting pipeline (Skyline algorithm) that lays out cabinet parts from CAD drawings at 80–88% sheet-material yield.</li>
+              <li>Operated a Biesse Klever G FT CNC router and revised CAD production drawings.</li>
+              <li>Produced Unreal Engine and Twinmotion architectural visualization; built the studio website.</li>
+            </ul>
+          </article>
+
+          <article class="role">
+            <div class="row"><h3>Battery Production Partner &amp; Safety</h3><span class="when">Sep 2025 – Jan 2026</span></div>
+            <div class="org">Battery manufacturing plant</div>
+            <ul>
+              <li>Production and workplace-safety duties on an automated line; earned OSHA 30 certification.</li>
+              <li>Observed industrial robot cells up close, which sparked my interest in robot teaching and motion.</li>
+            </ul>
+          </article>
+
+          <article class="role">
+            <div class="row"><h3>Jewelry CAD QC &amp; AI Data Labeling</h3><span class="when">2024 – 2025</span></div>
+            <div class="org">Bangkok, Thailand &middot; Teleperformance (data labeling)</div>
+            <ul>
+              <li>CAD inspection and design work at a jewelry company.</li>
+              <li>Large-scale multimodal video classification and annotation in Korean and English.</li>
+            </ul>
+          </article>
+
+          <article class="role">
+            <div class="row"><h3>3D Printing Construction Manager</h3><span class="when">Sep 2023 – Sep 2024</span></div>
+            <div class="org">LK Corporation &middot; Saipan, CNMI</div>
+            <ul>
+              <li>Managed on-site 3D concrete-printing construction.</li>
+              <li>Installed and commissioned three service robots: LiDAR store mapping, route and station setup, battery diagnostics, and fixing return-path conflicts between units.</li>
+            </ul>
+          </article>
+
+          <article class="role">
+            <div class="row"><h3>Co-founder, Media Artist &amp; Director</h3><span class="when">2012 – Present</span></div>
+            <div class="org">MaummoM Studio (with Eun Jung Oh) &middot; Inspire &amp; Maro, 2018–2023 &middot; Seoul &amp; Jeju, Korea</div>
+            <ul>
+              <li>Interactive media art, installations and stage productions; choreographer and media artist with the Inspire media-art team and Maro traditional-arts group.</li>
+              <li>Motion capture with body trackers, LiDAR and depth cameras; cleaned skeleton data and hand-animated it. Dance training made human movement quick to read.</li>
+              <li>Moved Jeju intangible-heritage subjects into Unreal Engine, where I started character rigging; kept up with auto-rigging and retargeting through every UE release.</li>
+              <li>Made <em>Dokkaebi Gil</em> (EEG-controlled drone) and the 2021 AR Kit spatial pop-up book, supported by the Jeju Culture &amp; Art Foundation.</li>
+            </ul>
+          </article>
+
+          <article class="role">
+            <div class="row"><h3>Professional Dancer &amp; Choreographer</h3><span class="when">Until 2016</span></div>
+            <div class="org">Korea National Contemporary Dance Company (2014) &middot; Jeju Provincial Dance Company (2015)</div>
+            <ul>
+              <li>Performed in <em>Dance Speaks</em> at Seoul Arts Center (2016) and as a guest artist in Frankfurt (2008).</li>
+              <li>Member of House Rulez; published songwriting and choreography credits for K-pop.</li>
+            </ul>
+          </article>
+        </div>
+
+        <aside class="side">
+          <div class="box">
+            <h4>Education</h4>
+            <ul>
+              <li><b>M.A. Performing Arts</b>Kookmin University, Seoul</li>
+              <li><b>B.A. Italian Language &amp; Literature</b>Hankuk University of Foreign Studies</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>Tools</h4>
+            <ul>
+              <li><b>Real-time &amp; 3D</b>Unreal Engine 5 (Control Rig, retargeting, Sequencer), Twinmotion, MetaHuman, iClone, Marvelous Designer, Blender</li>
+              <li><b>Interactive</b>AR Kit, EMOTIV Epoc+, drones, Ableton Live, Remotion, Figma</li>
+              <li><b>Code &amp; CAD</b>Python, JavaScript, AutoCAD, Biesse CNC</li>
+              <li><b>Generative AI</b>Seedance 2.5 and other video models, used daily as part of the workflow</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>Credentials &amp; Languages</h4>
+            <ul>
+              <li><b>OSHA 30</b>Safety certification</li>
+              <li><b>Yaskawa Academy (2026)</b>Intro to Robotics, Safety Principles, GP Series YRC1000micro with Smart Pendant</li>
+              <li><b>Korean</b>Native</li>
+              <li><b>English</b>Professional written, conversational spoken</li>
+              <li><b>Italian</b>Working</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <footer id="contact">
+      <div class="contact">
+        <div>
+          <h2>Let's make something move.</h2>
+          <p>Suwanee, Georgia (Atlanta metro) &middot; Remote or on-site</p>
+        </div>
+        <div class="links">
+          <button class="btn" id="copy-mail" data-copy="jaesonsuckahn1982@gmail.com">jaesonsuckahn1982@gmail.com &nbsp;·&nbsp; Copy</button>
+          <a class="btn" href="tel:+16168018113">+1 (616) 801-8113</a>
+          <a class="btn" href="https://www.instagram.com/_ahnjisuk" target="_blank" rel="noopener noreferrer">Instagram @_ahnjisuk</a>
+          <a class="btn" href="https://198xhoustep.github.io/198Xahnjisuk/" target="_blank" rel="noopener noreferrer">Full archive</a>
+        </div>
+      </div>
+      <p class="fine">&copy; 2026 Jaeson Suk Ahn. All rights reserved.</p>
+    </footer>
+  </div>
+</main>
+
+<!-- MODAL -->
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><span id="m-cat" class="badge"></span><h3 id="m-title"></h3></div>
+      <button id="m-close" aria-label="Close">&times;</button>
+    </div>
+    <div id="m-stage" class="stage" hidden></div>
+    <div class="sheet-body">
+      <p id="m-desc"></p>
+      <div id="m-tools" class="tags"></div>
+      <a id="m-link" class="btn primary" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------------------------------------------------------------
+   WORK DATA — edit here.
+   embed: {type:'youtube', id} | {type:'instagram', path:'reel/ID'} | null
+   thumb: optional path to a screenshot, e.g. 'thumbs/rig.jpg'
+---------------------------------------------------------------- */
+const PROJECTS = [
+  {
+    id:'family-rig', track:'motion', cat:'Unreal Engine',
+    title:'Playable Character & Control Rig',
+    desc:'Custom characters rigged with Control Rig in Unreal Engine 5 and tested as playable characters.',
+    tools:['Unreal Engine 5','Control Rig','Retargeting'],
+    embed:{type:'instagram', path:'reel/DUtsrCVEsI5'},
+    url:'https://www.instagram.com/reel/DUtsrCVEsI5/', urlLabel:'Open original on Instagram'
+  },
+  {
+    id:'wireframe-giant', track:'motion', cat:'Music video',
+    title:'Korean Fantasy MV — Wireframe Giant',
+    desc:'A towering wireframe figure created in Unreal Engine for a Korean fantasy music video.',
+    tools:['Unreal Engine','Character animation','VFX'],
+    embed:{type:'instagram', path:'reel/DHFyrXXyEtS'},
+    url:'https://www.instagram.com/reel/DHFyrXXyEtS/', urlLabel:'Open original on Instagram'
+  },
+  {
+    id:'quadruped', track:'motion', cat:'Rigging',
+    title:'Quadruped Skeleton & Gait Test',
+    desc:'Four-legged creature skeleton and walk-cycle test running in Unreal Engine.',
+    tools:['Unreal Engine','Creature rigging','Gait cycles'],
+    embed:{type:'instagram', path:'reel/DA5E6EpSdpP'},
+    url:'https://www.instagram.com/reel/DA5E6EpSdpP/', urlLabel:'Open original on Instagram'
+  },
+  {
+    id:'jewelry', track:'motion', cat:'Commercial',
+    title:'Thai Jewelry Brand — Twinmotion Cut',
+    desc:'Commercial product visuals for a Thai jewelry brand, rendered in Twinmotion.',
+    tools:['Twinmotion','Product visualization'],
+    embed:{type:'instagram', path:'p/DLbrtZrPsNJ'},
+    url:'https://www.instagram.com/tv/DLbrtZrPsNJ/', urlLabel:'Open original on Instagram'
+  },
+  {
+    id:'seedance', track:'motion', cat:'Generative video',
+    title:'Music-Video Demo — Seedance 2.5',
+    desc:'A music-video demo made with the Seedance 2.5 generative video model, part of my AI-native workflow.',
+    tools:['Seedance 2.5','Generative video'],
+    embed:null,
+    url:'https://www.facebook.com/share/v/1DnuhxxVwg/', urlLabel:'Watch on Facebook'
+  },
+  {
+    id:'kangs-channel', track:'motion', cat:'Video production',
+    title:'Kang’s Tree Service — YouTube Channel',
+    desc:'Promotional and equipment-check videos shot, edited and animated in-house, including a Remotion title sequence.',
+    tools:['Video editing','Remotion','Motion graphics'],
+    embed:null,
+    url:'https://www.youtube.com/@KangsTreeGA/videos', urlLabel:'Open channel on YouTube'
+  },
+  {
+    id:'arkit', track:'interactive', cat:'Augmented reality',
+    title:'AR Kit Spatial Pop-up Book (2021)',
+    desc:'An augmented-reality pop-up book, supported by the Jeju Culture & Art Foundation.',
+    tools:['AR Kit','3D animation','Mobile AR'],
+    embed:{type:'youtube', id:'jrs2F-u5LPg'},
+    url:'https://www.youtube.com/watch?v=jrs2F-u5LPg', urlLabel:'Watch on YouTube'
+  },
+  {
+    id:'eeg-drone', track:'interactive', cat:'Sensor-driven art',
+    title:'Dokkaebi Gil — EEG-Controlled Drone',
+    desc:'A performer’s brainwaves, read through an EMOTIV Epoc+ headset, drive drone movement on stage. MaummoM Studio.',
+    tools:['EMOTIV Epoc+','Drones','Live performance'],
+    embed:null,
+    url:'https://198xhoustep.github.io/198Xahnjisuk/', urlLabel:'View the archive'
+  },
+  {
+    id:'cnc-nesting', track:'interactive', cat:'Automation',
+    title:'CAD-to-CNC Nesting Pipeline',
+    desc:'A Python tool that nests cabinet parts from CAD drawings onto sheet stock at 80–88% material yield. Built at KAY Design Studio.',
+    tools:['Python','AutoCAD','Skyline nesting','Biesse CNC'],
+    embed:null,
+    url:'https://kaydesignstudio.com', urlLabel:'Visit KAY Design Studio'
+  },
+  {
+    id:'archviz', track:'interactive', cat:'Visualization',
+    title:'Residence Walkthrough — Twinmotion',
+    desc:'Twinmotion walkthrough and renders of a modern residence, day and night.',
+    tools:['Twinmotion','Architectural visualization'],
+    embed:null,
+    url:'https://glittering-croquembouche-e87dbc.netlify.app/', urlLabel:'View the render gallery'
+  },
+  {
+    id:'metahuman', track:'interactive', cat:'Digital human',
+    title:'MetaHuman Self-Portrait',
+    desc:'A digital self-portrait built with MetaHuman, iClone and Marvelous Designer inside Unreal Engine.',
+    tools:['MetaHuman','iClone','Marvelous Designer','Unreal Engine'],
+    embed:null,
+    url:'https://198xhoustep.github.io/198Xahnjisuk/', urlLabel:'View the archive'
+  },
+  {
+    id:'tour360', track:'interactive', cat:'360° tour',
+    title:'Interactive 360° Walkthrough',
+    desc:'A browser-based 360-degree virtual tour of a built space, built with Panoee.',
+    tools:['Panoee','360° imagery'],
+    embed:null,
+    url:'https://tour.panoee.net/69b31ab3', urlLabel:'Open the 360° tour'
+  },
+  {
+    id:'web', track:'interactive', cat:'Web',
+    title:'Websites — KAY Design Studio & KANGS GROUP',
+    desc:'Designed and built both company websites end to end, including brand and layout.',
+    tools:['HTML/CSS/JS','Brand design'],
+    embed:null,
+    url:'https://kangs-group.com/', urlLabel:'Visit kangs-group.com'
+  }
+];
+
+const $ = s => document.querySelector(s);
+const grid = $('#grid'), modal = $('#modal'), stage = $('#m-stage');
+let filter = 'all', lastFocus = null;
+
+function thumbHTML(p){
+  const i = PROJECTS.indexOf(p), hue = (i * 47 + 200) % 360;
+  const src = p.thumb || (p.embed && p.embed.type === 'youtube' ? 'https://img.youtube.com/vi/' + p.embed.id + '/hqdefault.jpg' : '');
+  const img = src ? '<img src="' + src + '" alt="" loading="lazy" onerror="this.remove()">' : '';
+  return '<div class="thumb" style="--h:' + hue + '">' + img +
+    '<span class="cat">' + p.cat + '</span>' +
+    '<span class="play">' + (p.embed ? '▶ Watch' : '↗ Open') + '</span></div>';
+}
+function cardHTML(p){
+  return '<button class="card" data-id="' + p.id + '">' + thumbHTML(p) +
+    '<div class="body"><h3>' + p.title + '</h3><p>' + p.desc + '</p>' +
+    '<div class="tags">' + p.tools.map(t => '<span>' + t + '</span>').join('') + '</div></div></button>';
+}
+function render(){
+  const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.track === filter);
+  grid.innerHTML = list.map(cardHTML).join('');
+}
+function updateTabs(){
+  const n = f => f === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.track === f).length;
+  const names = {all:'All', motion:'Motion', interactive:'Interactive & Tech'};
+  document.querySelectorAll('.tabs button').forEach(b => {
+    const f = b.dataset.filter;
+    b.textContent = names[f] + ' (' + n(f) + ')';
+    b.setAttribute('aria-pressed', f === filter ? 'true' : 'false');
+  });
+}
+function setFilter(f){ filter = f; updateTabs(); render(); }
+function jump(f){ setFilter(f); $('#works').scrollIntoView({behavior:'smooth'}); }
+
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.filter)));
+grid.addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (card) openModal(card.dataset.id, card);
+});
+
+function openModal(id, trigger){
+  const p = PROJECTS.find(x => x.id === id);
+  if (!p) return;
+  lastFocus = trigger || document.activeElement;
+  $('#m-cat').textContent = p.cat;
+  $('#m-title').textContent = p.title;
+  $('#m-desc').textContent = p.desc;
+  $('#m-tools').innerHTML = p.tools.map(t => '<span>' + t + '</span>').join('');
+  const link = $('#m-link'); link.href = p.url; link.textContent = p.urlLabel + ' ↗';
+  stage.innerHTML = '';
+  if (p.embed && p.embed.type === 'youtube'){
+    stage.innerHTML = '<div class="ratio"><iframe src="https://www.youtube.com/embed/' + p.embed.id +
+      '?autoplay=1&rel=0" title="' + p.title.replace(/"/g,'&quot;') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+    stage.hidden = false;
+  } else if (p.embed && p.embed.type === 'instagram'){
+    stage.innerHTML = '<iframe class="ig" src="https://www.instagram.com/' + p.embed.path +
+      '/embed" title="' + p.title.replace(/"/g,'&quot;') + '" loading="lazy" allowfullscreen></iframe>';
+    stage.hidden = false;
+  } else {
+    stage.hidden = true;
+  }
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('#m-close').focus();
+}
+function closeModal(){
+  modal.hidden = true;
+  stage.innerHTML = '';
+  document.body.style.overflow = '';
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$('#m-close').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => {
+  if (modal.hidden) return;
+  if (e.key === 'Escape') { closeModal(); return; }
+  if (e.key === 'Tab'){
+    const f = modal.querySelectorAll('button,a[href],iframe');
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+
+/* copy email */
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2200);
+}
+$('#copy-mail').addEventListener('click', async e => {
+  const text = e.currentTarget.dataset.copy;
+  try { await navigator.clipboard.writeText(text); toast('Copied: ' + text); }
+  catch (err) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('Copied: ' + text); } catch (e2) { toast(text); }
+    document.body.removeChild(ta);
+  }
+});
+
+updateTabs();
+render();
+</script>
+</body>
+</html>
